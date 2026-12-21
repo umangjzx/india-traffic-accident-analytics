@@ -1,2 +1,2 @@
-# traffic_accident_project
+# India Traffic Accident Analytics
 
