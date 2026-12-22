@@ -32,6 +32,21 @@ v2 uses only pre-crash context (time, day, driver, vehicle, road, light, weather
 
 Factor table: 13 of 87 levels have an interval that excludes the overall rate (e.g. unlit darkness 28% vs 15% overall, drivers under 18 22%). With 87 comparisons, a few of those would appear by chance, so treat single rows as leads, not findings.
 
+### v3: official Tamil Nadu statistics, and a warning about the dataset
+
+`trafficrisk/official.py` pulls yearly road-accident totals for **Tamil Nadu and all-India, 2021 to 2024**, from Ministry of Road Transport and Highways tables on data.gov.in (the 2024 tables were published in mid-2026; **2025 is not published yet**). The numbers are committed in `data/tamilnadu_official.json`, so the API and the tests work offline. To refresh, put `DATA_GOV_IN_API_KEY` in `.env` (gitignored) and run `python -m trafficrisk.official refresh`. `GET /official/tamilnadu` serves them.
+
+| Tamil Nadu (police-recorded) | 2021 | 2022 | 2023 | 2024 |
+|---|---|---|---|---|
+| Road accidents | 55,682 | 64,105 | 67,213 | 67,526 |
+| Fatal accidents, % of all accidents | 26.5 | 26.6 | 26.1 | 26.1 |
+| Deaths per 100 accidents (all-India) | 27.6 (37.3) | 27.9 (36.5) | 27.3 (36.0) | 27.3 (36.3) |
+| Injured per 100 accidents (all-India) | 100.6 (93.2) | 105.6 (96.1) | 107.6 (96.3) | 105.9 (96.7) |
+
+Tamil Nadu ranked first among states for recorded accidents in 2022 (I did not check the other years) and has a lower share of fatal ones than India overall.
+
+**These are totals, not accident records**, so they cannot train or retrain the model above. They do show something uncomfortable: in the official figures about a quarter of recorded accidents are fatal, while in the 12,316-row spreadsheet only **1.3%** are. The definitions are not identical, but a gap that size, together with columns such as "Church areas" and vehicle sizes in quintals ("Lorry (41-100Q)"), suggests the spreadsheet does not describe Indian roads (I have not traced its origin). Treat the model's risk numbers as a demonstration of method on that dataset, not as estimates for Tamil Nadu. A Tamil Nadu risk model needs record-level data (for example from the state police or iRAD), which I do not have.
+
 The original script is unchanged.
 
 ```bash
