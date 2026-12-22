@@ -4,3 +4,5 @@ __pycache__/
 *.joblib.sha256
 traffic_factors.csv
 traffic_accidents.db
+
+.env

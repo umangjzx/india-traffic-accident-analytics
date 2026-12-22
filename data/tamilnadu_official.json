@@ -1,0 +1,112 @@
+{
+  "state": "Tamil Nadu",
+  "retrieved": "2026-12-22",
+  "source": "data.gov.in (Ministry of Road Transport and Highways)",
+  "resources": {
+    "accidents": [
+      {
+        "id": "2e4c9d75-01a2-4438-a891-7c0ddb72c2c2",
+        "title": "State/UT-wise Number of Road Accidents in the Country as per Road Accidents in India during 2021 and 2022",
+        "portal_updated": "2025-05-22T10:13:06Z"
+      },
+      {
+        "id": "6c3587e4-71ca-4e59-9251-9d884aee5c57",
+        "title": "State/UT-wise Performance in Increasing/Decreasing Number of Road Accidents from 2023 to 2024",
+        "portal_updated": "2026-06-29T12:14:32Z"
+      }
+    ],
+    "fatal_accidents": [
+      {
+        "id": "913fd0c6-35f2-43be-acee-9240f677226a",
+        "title": "State/UT-wise Number of Fatal Road Accidents from 2021 to 2024",
+        "portal_updated": "2026-06-29T11:57:04Z"
+      }
+    ],
+    "killed": [
+      {
+        "id": "c3af8cc2-5861-46fd-9a28-2e2075402ca6",
+        "title": "State/UT-wise Number of Persons Killed in Road Accidents in India from 2021 to 2024",
+        "portal_updated": "2026-06-29T11:56:18Z"
+      }
+    ],
+    "injured": [
+      {
+        "id": "69e505c6-bcb4-40ac-b7f4-7f114ed3e586",
+        "title": "State/UT-wise Number of Persons Injured in Road Accidents in India from 2021 to 2024",
+        "portal_updated": "2026-06-29T11:56:41Z"
+      }
+    ]
+  },
+  "accidents": {
+    "2021": {
+      "state": 55682,
+      "india": 412432
+    },
+    "2022": {
+      "state": 64105,
+      "india": 461312
+    },
+    "2023": {
+      "state": 67213,
+      "india": 480583
+    },
+    "2024": {
+      "state": 67526,
+      "india": 487707
+    }
+  },
+  "fatal_accidents": {
+    "2021": {
+      "state": 14747,
+      "india": 142163
+    },
+    "2022": {
+      "state": 17080,
+      "india": 155781
+    },
+    "2023": {
+      "state": 17526,
+      "india": 160509
+    },
+    "2024": {
+      "state": 17640,
+      "india": 164378
+    }
+  },
+  "killed": {
+    "2021": {
+      "state": 15384,
+      "india": 153972
+    },
+    "2022": {
+      "state": 17884,
+      "india": 168491
+    },
+    "2023": {
+      "state": 18347,
+      "india": 172890
+    },
+    "2024": {
+      "state": 18449,
+      "india": 177175
+    }
+  },
+  "injured": {
+    "2021": {
+      "state": 55996,
+      "india": 384448
+    },
+    "2022": {
+      "state": 67703,
+      "india": 443366
+    },
+    "2023": {
+      "state": 72292,
+      "india": 462825
+    },
+    "2024": {
+      "state": 71493,
+      "india": 471441
+    }
+  }
+}

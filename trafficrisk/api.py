@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from .brief import Briefer
 from .data import featurize
 from .model import RiskModel
+from .official import OfficialDataError, load_snapshot, rates
 
 app = FastAPI(title="Traffic Accident Risk API", version="2.0.0")
 MODEL_PATH = os.environ.get("TRAFFIC_MODEL", "traffic_model.joblib")
@@ -63,6 +64,17 @@ def factors(significant_only: bool = True, limit: int = 20):
         t = t[t["significant"]]
     return {"note": "Rates are share of accidents that were serious/fatal. 'significant' = 95% CI excludes the overall rate; with ~87 levels "
                     "tested, a few will be significant by chance.", "rows": t.head(max(1, min(limit, 100))).round(4).to_dict("records")}
+
+
+@app.get("/official/tamilnadu")
+def official_tamilnadu():
+    """Official Tamil Nadu and all-India yearly road-accident statistics (MoRTH via data.gov.in), 2021-2024."""
+    try:
+        snap = load_snapshot()
+    except OfficialDataError as exc:
+        raise HTTPException(503, f"{exc}; run python -m trafficrisk.official refresh") from exc
+    return {"state": snap["state"], "retrieved": snap["retrieved"], "source": snap["source"], "years": rates(snap),
+            "note": "Police-recorded state totals, not accident records. Years with no data (2025 onward) are not published yet."}
 
 
 if __name__ == "__main__":
