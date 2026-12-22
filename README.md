@@ -3,6 +3,54 @@
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph v1["v1 Streamlit script"]
+        XL1["Uploaded Excel dataset"]
+        APP["traffic_accident.py<br/>cleaning, 4 classifiers, charts"]
+        DB["SQLite traffic_accidents.db"]
+        XL1 --> APP
+        APP <--> DB
+    end
+    subgraph v2["v2 trafficrisk API"]
+        XLSX["Data Set-Traffic Accidents in India.xlsx"]
+        TRAIN["train.py"]
+        DATA["data.py<br/>pre-crash features only"]
+        MODEL["model.py<br/>RiskModel and factor_table"]
+        JOB["traffic_model.joblib<br/>and .sha256"]
+        FAC["traffic_factors.csv"]
+        API["FastAPI api.py"]
+        BRIEF["brief.py Briefer"]
+        LLM["llm.py<br/>optional LLM"]
+        CLIENT["Client"]
+        XLSX --> TRAIN
+        TRAIN --> DATA --> MODEL
+        MODEL --> JOB
+        MODEL --> FAC
+        CLIENT --> API
+        API -->|"POST /risk"| MODEL
+        JOB -->|"sha256 checked load"| API
+        API -->|"GET /factors"| FAC
+        API --> BRIEF
+        BRIEF -.->|"optional reword"| LLM
+    end
+    subgraph v3["v3 official statistics"]
+        GOV["data.gov.in API"]
+        OFF["official.py refresh"]
+        SNAP["data/tamilnadu_official.json"]
+        GOV --> OFF --> SNAP
+        SNAP -->|"GET /official/tamilnadu"| API
+    end
+```
+
+- **v1 script**: `traffic_accident.py` (Streamlit: Excel upload, cleaning, classifiers, optional SQLite save/load).
+- **API**: `trafficrisk/api.py` (FastAPI: `/health`, `POST /risk`, `GET /factors`, `GET /official/tamilnadu`), served by the `Dockerfile`.
+- **Training and model**: `trafficrisk/train.py`, `trafficrisk/data.py`, `trafficrisk/model.py` (logistic regression pipeline, Wilson-interval factor table, sha256-checked joblib).
+- **Note writer**: `trafficrisk/brief.py` and `trafficrisk/llm.py` (rule text, optionally reworded by an OpenAI-compatible LLM when configured).
+- **Official data**: `trafficrisk/official.py` (refresh from data.gov.in into `data/tamilnadu_official.json`, committed so tests run offline).
+
 ## v2: pre-crash risk and risk-factor API (`trafficrisk/`)
 
 ```bash
